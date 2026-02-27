@@ -1,0 +1,34 @@
+[project]
+name = "forecast"
+version = "0.1.0"
+description = "Time series forecasting with Strands Agents and Amazon Chronos-Bolt"
+authors = [
+    {name = "Gonzalo Ayuso", email = "gonzalo123@gmail.com"}
+]
+requires-python = ">=3.13"
+dependencies = [
+    "strands-agents",
+    "strands-agents-tools",
+    "boto3",
+    "pydantic",
+    "python-dotenv",
+    "click",
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.pyright]
+pythonPath = "src"
+include = ["src"]
+typeCheckingMode = "basic"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
